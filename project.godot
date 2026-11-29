@@ -1,0 +1,43 @@
+; Echo Archive — Godot project configuration
+;
+; The game is audio-first. Rendering is deliberately secondary: everything a
+; player needs to know is encoded in sound, and the visual layer is only a
+; translation of the audio spectrum for sighted players.
+
+config_version=5
+
+[application]
+config/name="Echo Archive / 回声档案"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/size/window_width_override=960
+window/size/window_height_override=540
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.03, 0.035, 0.045, 1)
+
+[gui]
+theme/custom_font="res://assets/fonts/NotoSansSC-VF.ttf"
+
+[audio]
+driver/enable_input=false
+buses/default_bus_layout=""
+
+; Autoloads run before the main scene. `AudioBusSetup` creates the eight buses
+; the design depends on and registers every input action, so no `.tres` file
+; has to be hand-written and no key can be missing because of a typo in the
+; project file.
+[autoload]
+AudioBusSetup="*res://scripts/audio_bus_setup.gd"
+
+[debug]
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/inferred_declaration=0

@@ -1,0 +1,7 @@
+.godot/
+build/
+.firebase/
+*.tmp
+*.log
+kiro-install.sh
+kiro-downloads.html

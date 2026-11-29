@@ -1,0 +1,159 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/room.gd" id="3_room"]
+[ext_resource type="Script" path="res://scripts/sector_pad.gd" id="4_pad"]
+[ext_resource type="Script" path="res://scripts/hint_ladder.gd" id="5_hint"]
+[ext_resource type="Script" path="res://scripts/level2.gd" id="6_level2"]
+[ext_resource type="Script" path="res://scripts/level3.gd" id="7_level3"]
+[ext_resource type="Script" path="res://scripts/spectrum_visualizer.gd" id="8_spectrum"]
+
+[sub_resource type="Theme" id="LabelTheme_status"]
+default_font_size = 22
+
+[sub_resource type="Theme" id="LabelTheme_sector"]
+default_font_size = 18
+
+[sub_resource type="Theme" id="LabelTheme_ending"]
+default_font_size = 26
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Player" type="Node3D" parent="."]
+script = ExtResource("2_player")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="Player"]
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("3_room")
+
+[node name="BreathSource" type="AudioStreamPlayer3D" parent="Room"]
+unit_size = 4.0
+max_distance = 14.0
+max_polyphony = 1
+attenuation_model = 1
+panning_strength = 1.0
+
+[node name="ClothSource" type="AudioStreamPlayer3D" parent="Room"]
+unit_size = 4.0
+max_distance = 14.0
+max_polyphony = 1
+attenuation_model = 1
+panning_strength = 1.0
+
+[node name="CreakSource" type="AudioStreamPlayer3D" parent="Room"]
+unit_size = 4.0
+max_distance = 14.0
+max_polyphony = 3
+attenuation_model = 1
+panning_strength = 1.0
+
+[node name="SectorPad" type="Node" parent="."]
+script = ExtResource("4_pad")
+
+[node name="MoveEarcon" type="AudioStreamPlayer" parent="SectorPad"]
+bus = &"UI"
+
+[node name="MarkerTone" type="AudioStreamPlayer" parent="SectorPad"]
+bus = &"UI"
+
+[node name="HintLadder" type="Node" parent="."]
+script = ExtResource("5_hint")
+
+[node name="Level2" type="Node" parent="."]
+script = ExtResource("6_level2")
+
+[node name="Level3" type="Node" parent="."]
+script = ExtResource("7_level3")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SpectrumVisualizer" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 140.0
+offset_right = -40.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_spectrum")
+
+[node name="StatusLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = -40.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme = SubResource("LabelTheme_status")
+text = "回声档案"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SectorLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -80.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("LabelTheme_sector")
+text = "扇区 1 / 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailLabel" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -80.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("LabelTheme_sector")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndingLabel" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 80.0
+offset_right = -120.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("LabelTheme_ending")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "verify-echo-archive",
+      "description": "Run the Godot headless suite when a Kiro agent finishes a change.",
+      "trigger": "Stop",
+      "timeout": 120,
+      "enabled": true,
+      "action": {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .kiro/hooks/run-tests.ps1"
+      }
+    }
+  ]
+}
